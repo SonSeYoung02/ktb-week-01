@@ -1,3 +1,5 @@
+package inventory;
+
 public class Inventory {
     // 필드 변수
     private String productName;     // 상품 이름
