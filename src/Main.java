@@ -30,8 +30,8 @@ public class Main {
      * @return boolean(true: 성공, false: 실패)
      */
     public static boolean validMenuNumber(int inputNumber, Message message) {
-        // [검증] 올바른 입력 값인지 검증(1 ~ 4)
-        if (1 <= inputNumber && inputNumber <= 4) {
+        // [검증] 올바른 입력 값인지 검증(1 ~ 5)
+        if (1 <= inputNumber && inputNumber <= 5) {
             return true;
         } else {
             message.validMenuError();
@@ -278,39 +278,63 @@ public class Main {
                         String productName = sc.nextLine();
                         switch (inventoryCategory) {
                             case ALCOHOL -> {
+                                if (alcoholList.isEmpty()) {
+                                    message.emptyInventoryQuantity();
+                                }
                                 for (Alcohol alcohol : alcoholList) {
                                     if (alcohol.getProductName().equals(productName)) {
                                         alcoholList.remove(alcohol);
                                         message.sendProductDeleteMessage(alcohol.getProductName());
+                                        break;
+                                    } else {
+                                        message.emptyInventoryQuantity();
                                     }
                                 }
                                 categoryFlag = false;
                             }
                             case DRINK -> {
                                 // 음료 재고 확인 로직
+                                if (drinkList.isEmpty()) {
+                                    message.emptyInventoryQuantity();
+                                }
                                 for (Drink drink : drinkList) {
                                     if (drink.getProductName().equals(productName)) {
                                         drinkList.remove(drink);
                                         message.sendProductDeleteMessage(drink.getProductName());
+                                        break;
+                                    } else {
+                                        message.emptyInventoryQuantity();
                                     }
                                 }
                                 categoryFlag = false;
                             }
                             case FROZEN -> {
                                 // 냉동 재고 확인 로직
+                                if (frozenList.isEmpty()) {
+                                    message.emptyInventoryQuantity();
+                                }
                                 for (Frozen frozen : frozenList) {
                                     if (frozen.getProductName().equals(productName)) {
                                         frozenList.remove(frozen);
                                         message.sendProductDeleteMessage(frozen.getProductName());
+                                        break;
+                                    } else {
+                                        message.emptyInventoryQuantity();
                                     }
                                 }
                                 categoryFlag = false;
                             }
                             case COLD -> {
+                                if (coldList.isEmpty()) {
+                                    message.emptyInventoryQuantity();
+                                }
                                 for (Cold cold : coldList) {
                                     if (cold.getProductName().equals(productName)) {
                                         coldList.remove(cold);
                                         message.sendProductDeleteMessage(cold.getProductName());
+                                        break;
+                                    } else {
+                                        message.emptyInventoryQuantity();
                                     }
                                 }
                                 // 냉장 재고 확인 로직

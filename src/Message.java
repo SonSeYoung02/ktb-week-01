@@ -123,6 +123,7 @@ public class Message {
             System.out.println("알콜 도수: " + alcohol.getAlcoholContent());
             System.out.println("용량: " + alcohol.getVolume());
         }
+        System.out.println("----------------------------------------------------------------");
     }
 
     public void showDrinkInventory(List<Drink> drinkList) {
@@ -134,22 +135,24 @@ public class Message {
             System.out.println("상품 금액: " + drink.getProductPrice());
             System.out.println("용량: " + drink.getVolume());
         }
+        System.out.println("----------------------------------------------------------------");
     }
 
     public void showFrozenInventory(List<Frozen> frozenList) {
-        System.out.println("================================================================");
         for (Frozen frozen : frozenList) {
+            System.out.println("================================================================");
             System.out.println("재고 이름: " + frozen.getProductName());
             System.out.println("재고 개수: " + frozen.getInventoryQuantity());
             System.out.println("입고 날짜: " + frozen.getReceivedDate());
             System.out.println("상품 금액: " + frozen.getProductPrice());
             System.out.println("온도: " + frozen.getTemperature());
         }
+        System.out.println("----------------------------------------------------------------");
     }
 
     public void showColdInventory(List<Cold> coldList) {
-        System.out.println("================================================================");
         for (Cold cold : coldList) {
+            System.out.println("================================================================");
             System.out.println("재고 이름: " + cold.getProductName());
             System.out.println("재고 개수: " + cold.getInventoryQuantity());
             System.out.println("입고 날짜: " + cold.getReceivedDate());
@@ -162,32 +165,32 @@ public class Message {
     //                   유통기한 확인 메시지 관리
     // ==========================================================
     public void showAlcoholExpirationDate(List<Alcohol> alcoholList) {
-        System.out.println("================================================================");
         for (Alcohol alcohol : alcoholList) {
+            System.out.println("================================================================");
             System.out.println("재고 이름: " + alcohol.getProductName());
             System.out.println("유통 기한: " + alcohol.getExpirationDate());
         }
     }
 
     public void showDrinkExpirationDate(List<Drink> drinkList) {
-        System.out.println("================================================================");
         for (Drink drink : drinkList) {
+            System.out.println("================================================================");
             System.out.println("재고 이름: " + drink.getProductName());
             System.out.println("유통 기한: " + drink.getExpirationDate());
         }
     }
 
     public void showFrozenExpirationDate(List<Frozen> frozenList) {
-        System.out.println("================================================================");
         for (Frozen frozen : frozenList) {
+            System.out.println("================================================================");
             System.out.println("재고 이름: " + frozen.getProductName());
             System.out.println("유통 기한: " + frozen.getExpirationDate());
         }
     }
 
     public void showColdExpirationDate(List<Cold> coldList) {
-        System.out.println("================================================================");
         for (Cold cold : coldList) {
+            System.out.println("================================================================");
             System.out.println("재고 이름: " + cold.getProductName());
             System.out.println("유통 기한: " + cold.getExpirationDate());
         }
