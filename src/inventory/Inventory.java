@@ -26,11 +26,6 @@ public class Inventory {
         this.expirationDate = expirationDate;
     }
 
-    // 재입고
-    public void reStock(int inventoryQuantity) {
-        this.inventoryQuantity += inventoryQuantity;
-    }
-
     public String getProductName() {
         return this.productName;
     }
