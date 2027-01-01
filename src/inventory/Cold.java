@@ -21,10 +21,6 @@ public class Cold extends Inventory{
         this.temperature = temperature;
     }
 
-    public void setTemperature(int temperature) {
-        this.temperature = temperature;
-    }
-
     public int getTemperature() {
         return this.temperature;
     }
