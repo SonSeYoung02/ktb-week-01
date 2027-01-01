@@ -1,8 +1,6 @@
 package inventory;
 
-import java.util.Scanner;
-
-public class Alcohol<Message> extends Inventory {
+public class Alcohol extends Inventory {
     private int alcoholContent; // 알콜 도수
     private int volume;         // 용량
 
@@ -24,10 +22,6 @@ public class Alcohol<Message> extends Inventory {
         );
         this.alcoholContent = alcoholContent;
         this.volume = volume;
-    }
-
-    public void alcoholInventoryQuantity() {
-        System.out.println("알콜의 남은 수량은 " + getInventoryQuantity() + "개 입니다.");
     }
 
     public int getVolume() {

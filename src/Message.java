@@ -1,3 +1,10 @@
+import inventory.Alcohol;
+import inventory.Cold;
+import inventory.Drink;
+import inventory.Frozen;
+
+import java.util.List;
+
 public class Message {
     // =========================================================
     //                    선택 인터페이스 화면
@@ -38,6 +45,14 @@ public class Message {
         System.out.println("[SYSTEM] 이용해주셔서 감사합니다 :)");
     }
 
+    public void emptyInventoryQuantity() {
+        System.out.println("[SYSTEM] 재고가 없습니다.");
+    }
+
+    public void sendProductDeleteMessage(String productName) {
+        System.out.println("[SYSTEM]" + productName + "이 출고되었습니다.");
+    }
+
     // ==========================================================
     //                      INFO 메시지 관리
     // ==========================================================
@@ -64,30 +79,117 @@ public class Message {
     //                      공통 입력 메시지 관리
     // ==========================================================
     public void askProductName() {
-        System.out.print("[INFO] 제품 이름을 입력해 주세요 > ");
+        System.out.print("[INFO] 제품 이름을 입력해 주세요(ex. 카스) > ");
     }
 
     public void askReceivedDate() {
-        System.out.print("[INFO] 제품 입고 날짜를 입력해주세요 > ");
+        System.out.print("[INFO] 제품 입고 날짜를 입력해주세요(ex. 2027-01-01) > ");
     }
 
     public void askInventoryQuantity() {
-        System.out.print("[INFO] 제품 재고 수량을 입력해주세요 > ");
+        System.out.print("[INFO] 제품 재고 수량을 입력해주세요(ex. 3) > ");
     }
 
     public void askProductPrice() {
-        System.out.print("[INFO] 상품 금액을 입력해주세요 > ");
+        System.out.print("[INFO] 상품 금액을 입력해주세요(ex. 200000) > ");
     }
 
     public void askExpirationDate() {
-        System.out.print("[INFO] 유통기한을 입력해주세요 > ");
+        System.out.print("[INFO] 유통기한을 입력해주세요(ex. 2027-01-01) > ");
     }
 
     public void askAlcoholContent() {
-        System.out.print("[INFO] 알콜 도수를 입력해주세요 > ");
+        System.out.print("[INFO] 알콜 도수를 입력해주세요(ex. 15) > ");
     }
 
     public void askVolume() {
-        System.out.print("[System] 용량을 입력해주세요 > ");
+        System.out.print("[INFO] 용량을 입력해주세요(ex. 500) > ");
+    }
+
+    public void askTemperature() {
+        System.out.println("[INFO] 온도를 입력해주세요(ex. 25) > ");
+    }
+
+    // ==========================================================
+    //                      재고 확인 메시지 관리
+    // ==========================================================
+    public void showAlcoholInventory(List<Alcohol> alcoholList) {
+        System.out.println("================================================================");
+        for (Alcohol alcohol : alcoholList) {
+            System.out.println("재고 이름: " + alcohol.getProductName());
+            System.out.println("재고 개수: " + alcohol.getInventoryQuantity());
+            System.out.println("입고 날짜: " + alcohol.getReceivedDate());
+            System.out.println("상품 금액: " + alcohol.getProductPrice());
+            System.out.println("알콜 도수: " + alcohol.getAlcoholContent());
+            System.out.println("용량: " + alcohol.getVolume());
+        }
+    }
+
+    public void showDrinkInventory(List<Drink> drinkList) {
+        System.out.println("================================================================");
+        for (Drink drink : drinkList) {
+            System.out.println("재고 이름: " + drink.getProductName());
+            System.out.println("재고 개수: " + drink.getInventoryQuantity());
+            System.out.println("입고 날짜: " + drink.getReceivedDate());
+            System.out.println("상품 금액: " + drink.getProductPrice());
+            System.out.println("용량: " + drink.getVolume());
+        }
+    }
+
+    public void showFrozenInventory(List<Frozen> frozenList) {
+        System.out.println("================================================================");
+        for (Frozen frozen : frozenList) {
+            System.out.println("재고 이름: " + frozen.getProductName());
+            System.out.println("재고 개수: " + frozen.getInventoryQuantity());
+            System.out.println("입고 날짜: " + frozen.getReceivedDate());
+            System.out.println("상품 금액: " + frozen.getProductPrice());
+            System.out.println("온도: " + frozen.getTemperature());
+        }
+    }
+
+    public void showColdInventory(List<Cold> coldList) {
+        System.out.println("================================================================");
+        for (Cold cold : coldList) {
+            System.out.println("재고 이름: " + cold.getProductName());
+            System.out.println("재고 개수: " + cold.getInventoryQuantity());
+            System.out.println("입고 날짜: " + cold.getReceivedDate());
+            System.out.println("상품 금액: " + cold.getProductPrice());
+            System.out.println("용량: " + cold.getTemperature());
+        }
+    }
+
+    // ==========================================================
+    //                   유통기한 확인 메시지 관리
+    // ==========================================================
+    public void showAlcoholExpirationDate(List<Alcohol> alcoholList) {
+        System.out.println("================================================================");
+        for (Alcohol alcohol : alcoholList) {
+            System.out.println("재고 이름: " + alcohol.getProductName());
+            System.out.println("유통 기한: " + alcohol.getExpirationDate());
+        }
+    }
+
+    public void showDrinkExpirationDate(List<Drink> drinkList) {
+        System.out.println("================================================================");
+        for (Drink drink : drinkList) {
+            System.out.println("재고 이름: " + drink.getProductName());
+            System.out.println("유통 기한: " + drink.getExpirationDate());
+        }
+    }
+
+    public void showFrozenExpirationDate(List<Frozen> frozenList) {
+        System.out.println("================================================================");
+        for (Frozen frozen : frozenList) {
+            System.out.println("재고 이름: " + frozen.getProductName());
+            System.out.println("유통 기한: " + frozen.getExpirationDate());
+        }
+    }
+
+    public void showColdExpirationDate(List<Cold> coldList) {
+        System.out.println("================================================================");
+        for (Cold cold : coldList) {
+            System.out.println("재고 이름: " + cold.getProductName());
+            System.out.println("유통 기한: " + cold.getExpirationDate());
+        }
     }
 }
