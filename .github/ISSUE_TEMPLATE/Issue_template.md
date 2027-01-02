@@ -1,9 +1,7 @@
 ---
 name: 기본 이슈 템플릿
 about: 작업 이슈 등록 시 사용하는 기본 템플릿
-title: ""
-labels: ""
-assignees: ""
+assignees: SonSeYoung02
 ---
 
 ## 배경 (Background)
