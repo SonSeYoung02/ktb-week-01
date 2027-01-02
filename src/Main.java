@@ -1,6 +1,7 @@
 import inventory.*;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -43,10 +44,10 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         Message message = new Message();
 
-        List<Alcohol> alcoholList = new ArrayList<>();  // 알콜 재고 저장
-        List<Drink> drinkList = new ArrayList<>();      // 음료 재고 저장
-        List<Frozen> frozenList = new ArrayList<>();    // 냉동 재고 저장
-        List<Cold> coldList = new ArrayList<>();        // 냉장 재고 저장
+        List<Alcohol> alcoholList = new LinkedList<>();  // 알콜 재고 저장
+        List<Drink> drinkList = new LinkedList<>();      // 음료 재고 저장
+        List<Frozen> frozenList = new LinkedList<>();    // 냉동 재고 저장
+        List<Cold> coldList = new LinkedList<>();        // 냉장 재고 저장
 
         boolean whileFlag = true;
         while(whileFlag){
@@ -252,7 +253,6 @@ public class Main {
                                         productPrice,
                                         expirationDate,
                                         temperature
-
                                 );
                                 coldList.add(cold);
 

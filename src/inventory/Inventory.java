@@ -11,7 +11,7 @@ public class Inventory {
     // 생성자
     public Inventory() {
     }
-
+    // 생성자 오버로딩
     public Inventory(
             String productName,
             String receivedDate,
